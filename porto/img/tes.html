@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="description" content="Portofolio Rafif Fadhil Mohammad Belle — mahasiswa Sistem Informasi Telkom University dengan fokus pada pengembangan web, AI, dan keamanan siber." />
+  <title>Rafif Fadhil Mohammad Belle — Information Systems &amp; Cybersecurity Portfolio</title>
+
+  <!-- Terapkan tema tersimpan sebelum render agar tidak berkedip -->
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Library animasi (CDN, versi dipatok). Halaman tetap berfungsi penuh jika salah satunya gagal dimuat. -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
+
+  <style>
+    :root {
+      /* Warna */
+      --bg: #0b0d10;
+      --bg-elev: #12161c;
+      --bg-card: #161b22;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --border: #262c36;
+      --accent: #ef4444;
+      --accent-strong: #dc2626;
+      --accent-soft: rgba(239, 68, 68, 0.14);
+      --accent-2: #38bdf8;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+      /* Spacing, radius, ukuran */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-pill: 999px;
+      --header-h: 68px;
+      --section-y: clamp(48px, 8vw, 80px);
+
+      /* Tipografi */
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      --fs-xs: 0.78rem;
+      --fs-sm: 0.875rem;
+      --fs-base: 1rem;
+      --fs-lg: 1.125rem;
+      --fs-h3: 1.125rem;
+      --fs-h2: clamp(1.5rem, 1.15rem + 1.6vw, 1.95rem);
+      --fs-h1: clamp(2rem, 1.4rem + 3.2vw, 3.4rem);
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f8fa;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --text: #1f2328;
+      --text-muted: #59636e;
+      --border: #d0d7de;
+      --accent: #dc2626;
+      --accent-strong: #b91c1c;
+      --accent-soft: rgba(220, 38, 38, 0.1);
+      --accent-2: #0284c7;
+      --shadow: 0 10px 28px rgba(31, 35, 40, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    h1, h2, h3, p, ul, figure {
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 8px);
+      scrollbar-gutter: stable;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+    html.modal-open { overflow: hidden; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: var(--fs-base);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 1200;
+      background: var(--accent-strong);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .container {
+      width: min(1100px, 100% - 2 * clamp(16px, 4vw, 32px));
+      margin-inline: auto;
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      height: var(--header-h);
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--fs-base);
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 44px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      display: inline-block;
+      padding: var(--space-2) 0;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    /* Buttons */
+    .btn-icon, .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      line-height: 1.2;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease, filter 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      text-decoration: none;
+    }
+
+    .btn:active, .btn-icon:active, .filter-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled, .btn[aria-disabled="true"], .btn-icon:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    @media (hover: hover) {
+      .btn-icon:hover, .btn:hover {
+        border-color: var(--accent);
+      }
+      .btn-primary:hover {
+        filter: brightness(1.1);
+      }
+    }
+
+    .menu-toggle { display: none; }
+
+    /* Hero */
+    .hero {
+      padding: clamp(48px, 9vw, 96px) 0 var(--space-7);
+      border-top: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero-grid.has-photo {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      margin-bottom: var(--space-4);
+    }
+
+    .hero h1 {
+      font-size: var(--fs-h1);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-4);
+      overflow-wrap: anywhere;
+    }
+
+    .hero h1 .highlight { color: var(--accent); }
+
+    .hero-copy p {
+      max-width: 62ch;
+      color: var(--text-muted);
+      font-size: var(--fs-lg);
+      margin-bottom: var(--space-5);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .hero-photo {
+      width: clamp(160px, 26vw, 260px);
+    }
+
+    .photo-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .photo-frame.is-loaded img { opacity: 1; }
+
+    .photo-frame:not(.is-loaded)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--text) 10%, transparent) 50%, transparent 80%);
+      transform: translateX(-100%);
+      animation: shimmer 1.4s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      to { transform: translateX(100%); }
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+      gap: var(--space-4);
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4) 18px;
+      min-width: 0;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.45rem;
+      font-family: var(--font-mono);
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .stat-card span {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: var(--section-y) 0;
+      border-top: 1px solid var(--border);
+    }
+
+    section:focus { outline: none; }
+
+    .section-head { margin-bottom: var(--space-6); }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: var(--fs-h2);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .word {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      padding-bottom: 0.12em;
+      margin-bottom: -0.12em;
+    }
+
+    .word-inner { display: inline-block; }
+
+    .sub-head {
+      font-family: var(--font-mono);
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 var(--space-4);
+    }
+
+    .sub-head:not(:first-child) { margin-top: var(--space-7); }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: var(--space-4);
+      max-width: 68ch;
+    }
+
+    .terminal-box {
+      background: #0d1117;
+      color: #c9d1d9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      box-shadow: var(--shadow);
+      overflow-wrap: anywhere;
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: var(--space-3);
+    }
+
+    .terminal-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .terminal-dots i:nth-child(1) { background: #ff5f56; }
+    .terminal-dots i:nth-child(2) { background: #ffbd2e; }
+    .terminal-dots i:nth-child(3) { background: #27c93f; }
+
+    .terminal-line { margin-bottom: 6px; }
+    .terminal-line .prompt { color: #ef4444; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: var(--space-4);
+    }
+
+    .skill-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      min-width: 0;
+    }
+
+    .skill-group h3 {
+      font-size: var(--fs-base);
+      margin-bottom: var(--space-4);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Projects */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-5);
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: var(--fs-sm);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    @media (hover: hover) {
+      .filter-btn:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+      .filter-btn[aria-pressed="true"]:hover { color: #fff; }
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: var(--space-5);
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      transition: border-color 0.2s ease;
+      outline: none;
+    }
+
+    .project-card:focus-within,
+    .project-card:active {
+      border-color: var(--accent);
+    }
+
+    .project-card.is-placeholder {
+      border-style: dashed;
+    }
+
+    @media (hover: hover) {
+      .project-card:hover { border-color: var(--accent); }
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .project-card h3 {
+      font-size: var(--fs-h3);
+      line-height: 1.3;
+      margin-bottom: var(--space-2);
+    }
+
+    .project-card p {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      margin-bottom: var(--space-4);
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border);
+    }
+
+    .link-quiet {
+      color: var(--text-muted);
+      font-size: var(--fs-sm);
+      text-decoration: none;
+      padding: var(--space-2);
+      transition: color 0.2s;
+    }
+
+    .link-quiet:hover { color: var(--accent); }
+
+    /* Galeri fotografi: cuma gambar file saja saat tertutup */
+    .file-icon-btn {
+      width: 112px;
+      height: 112px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .file-icon-btn svg {
+      width: 58px;
+      height: 58px;
+    }
+
+    .file-icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    @media (hover: hover) {
+      .file-icon-btn:hover {
+        border-color: var(--accent);
+        background: color-mix(in srgb, var(--bg-card) 86%, var(--accent-soft));
+        transform: translateY(-2px);
+      }
+    }
+
+    .photo-gallery-box {
+      margin-top: var(--space-5);
+    }
+
+    .photo-gallery-box[hidden] {
+      display: none;
+    }
+
+    .photo-grid {
+      column-width: 240px;
+      column-gap: var(--space-4);
+    }
+
+    .photo-item {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin: 0 0 var(--space-4);
+      break-inside: avoid;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      overflow: hidden;
+      cursor: zoom-in;
+      font-family: inherit;
+      transition: border-color 0.2s ease;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.4s ease, transform 0.35s ease;
+    }
+
+    .photo-item.is-loaded img { opacity: 1; }
+
+    .photo-item:not(.is-loaded)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--text) 10%, transparent) 50%, transparent 80%);
+      transform: translateX(-100%);
+      animation: shimmer 1.4s ease-in-out infinite;
+    }
+
+    .photo-item:focus-visible { border-color: var(--accent-2); }
+    .photo-item:active img { transform: scale(1.02); }
+
+    @media (hover: hover) {
+      .photo-item:hover { border-color: var(--accent); }
+      .photo-item:hover img { transform: scale(1.04); }
+    }
+
+    .photo-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 12px 10px;
+      text-align: left;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      line-height: 1.35;
+      color: #fff;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+      pointer-events: none;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      width: min(1000px, 100% - 24px);
+      padding: var(--space-4);
+    }
+
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    .lb-count {
+      font-family: var(--font-mono);
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+
+    .lb-figure {
+      margin: 0;
+      display: grid;
+      gap: var(--space-3);
+      touch-action: pan-y;
+    }
+
+    .lb-figure img {
+      width: 100%;
+      max-height: calc(100dvh - 200px);
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+    }
+
+    .lb-caption {
+      display: grid;
+      gap: 2px;
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      min-height: 1.4em;
+    }
+
+    .lb-caption strong { color: var(--text); font-size: var(--fs-base); }
+
+    .lb-nav {
+      display: flex;
+      gap: var(--space-3);
+      justify-content: space-between;
+      margin-top: var(--space-3);
+    }
+
+    .lb-nav .btn { flex: 1 1 0; }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .timeline-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      min-width: 0;
+    }
+
+    .timeline-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: 6px;
+    }
+
+    .timeline-head h3 { font-size: var(--fs-h3); }
+
+    .timeline-period {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+    }
+
+    .timeline-org {
+      font-size: var(--fs-sm);
+      color: var(--accent);
+      margin-bottom: var(--space-2);
+      font-weight: 500;
+    }
+
+    .timeline-item p {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      max-width: 75ch;
+    }
+
+    /* Achievements */
+    .achv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: var(--space-5);
+    }
+
+    .achv-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      min-width: 0;
+    }
+
+    .achv-card h3 {
+      font-size: var(--fs-h3);
+      margin-bottom: 4px;
+    }
+
+    .achv-card .achv-org {
+      font-size: var(--fs-sm);
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .achv-card p {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 4vw, 32px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+    }
+
+    .contact-box h3 { font-size: var(--fs-h3); line-height: 1.35; }
+
+    .contact-box p {
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-size: var(--fs-sm);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    /* Dialog */
+    dialog {
+      margin: auto;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 4vw, 28px);
+      width: min(560px, 100% - 32px);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+    }
+
+    dialog[open] { animation: dialog-in 0.22s ease-out; }
+
+    @keyframes dialog-in {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .dialog-head h3 { line-height: 1.3; overflow-wrap: anywhere; }
+
+    .dialog-body p {
+      color: var(--text-muted);
+      margin-bottom: var(--space-4);
+      font-size: 0.95rem;
+    }
+
+    .dialog-list {
+      margin: 0 0 18px 18px;
+      color: var(--text-muted);
+      font-size: var(--fs-sm);
+    }
+
+    .dialog-list li { margin-bottom: 6px; }
+
+    .dialog-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    /* Footer, Toast, Back to Top */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: var(--space-6) 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: var(--fs-sm);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-2) var(--space-5);
+      margin-bottom: var(--space-3);
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      padding: var(--space-2) 0;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      z-index: 1100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s, visibility 0.2s, border-color 0.2s, transform 0.12s;
+      z-index: 950;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:active { transform: scale(0.94); }
+
+    @media (hover: hover) {
+      .back-to-top:hover { border-color: var(--accent); }
+    }
+
+    /* Responsif */
+    @media (max-width: 920px) {
+      .about-grid { grid-template-columns: minmax(0, 1fr); }
+
+      .menu-toggle { display: grid; }
+
+      .nav-links {
+        position: absolute;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        background: var(--bg-elev);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: var(--space-2) var(--space-4) var(--space-4);
+        display: none;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links a {
+        display: block;
+        padding: 14px 4px;
+        font-size: var(--fs-base);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links li:last-child a { border-bottom: none; }
+
+      .nav-links a::after { display: none; }
+
+      .nav-links a.active {
+        color: var(--accent);
+        font-weight: 600;
+        box-shadow: inset 3px 0 0 var(--accent);
+        padding-left: 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .photo-grid { columns: 2; column-gap: var(--space-3); }
+
+      .photo-item { margin-bottom: var(--space-3); }
+
+      .hero-grid.has-photo {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-photo { order: -1; width: min(60%, 200px); }
+
+      .hero-cta .btn { flex: 1 1 100%; }
+
+      .contact-actions .btn { flex: 1 1 calc(50% - var(--space-3)); }
+
+      .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+
+      .dialog-actions .btn { width: 100%; }
+    }
+
+    /* Kurangi gerakan */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#hero" class="skip-link">Lewati ke konten utama</a>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <header id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand" aria-label="rafif.dev — kembali ke atas">&gt;_ <span>rafif</span>.dev</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#skills">Ketertarikan</a></li>
+          <li><a href="#projects">Proyek</a></li>
+          <li><a href="#photography">Fotografi</a></li>
+          <li><a href="#experience">Pengalaman</a></li>
+          <li><a href="#achievements">Prestasi</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn-icon" id="themeToggle" type="button" aria-label="Ganti ke tema terang" title="Ganti tema">☀️</button>
+        <button class="btn-icon menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="container">
+        <div class="hero-grid" id="heroGrid">
+          <div class="hero-copy">
+            <div class="badge" id="heroBadge">● Open to Collaboration &amp; Internship</div>
+            <h1 id="heroTitle">Halo, saya <span class="highlight" id="heroName"></span></h1>
+            <p id="heroBio"></p>
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
+              <a href="#contact" class="btn">Hubungi Saya</a>
+              <a href="cv.pdf" download class="btn btn-ghost" id="cvBtn">⬇ Unduh CV (PDF)</a>
+            </div>
+          </div>
+          <figure class="hero-photo" id="heroPhoto" hidden></figure>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="aboutTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">// 01. Tentang Saya</div>
+          <h2 id="aboutTitle" data-split>Sistem Informasi, Web &amp; Keamanan Siber</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text" id="aboutContent"></div>
+          <div class="terminal-box" aria-hidden="true">
+            <div class="terminal-dots"><i></i><i></i><i></i></div>
+            <div class="terminal-line"><span class="prompt">$</span> whoami</div>
+            <div class="terminal-line">rafif_fadhil — Information Systems @ Telkom University</div>
+            <div class="terminal-line"><span class="prompt">$</span> cat focus.txt</div>
+            <div class="terminal-line">- Web Engineering &amp; Decision Support Systems</div>
+            <div class="terminal-line">- Computer Vision (Python, OpenCV, MediaPipe)</div>
+            <div class="terminal-line">- Application Security &amp; System Architecture</div>
+            <div class="terminal-line"><span class="prompt">$</span> cat roots.txt</div>
+            <div class="terminal-line">- Baubau, Sulawesi Tenggara</div>
+            <div class="terminal-line">- Organisasi, Jurnalistik &amp; Fotografi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skillsTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">// 02. Tech Interests</div>
+          <h2 id="skillsTitle" data-split>Ketertarikan &amp; Teknologi</h2>
+        </div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projectsTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">// 03. Karya Pilihan</div>
+          <h2 id="projectsTitle" data-split>Proyek &amp; Prototipe</h2>
+        </div>
+        <div class="filter-bar" id="filterBar" role="group" aria-label="Filter kategori proyek"></div>
+        <p class="sr-only" id="projectCount" role="status" aria-live="polite"></p>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Photography -->
+    <section id="photography" aria-labelledby="photographyTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">// 04. Fotografi</div>
+          <h2 id="photographyTitle" data-split>Galeri Fotografi</h2>
+        </div>
+
+        <button
+          type="button"
+          class="file-icon-btn"
+          id="photoFileBtn"
+          aria-expanded="false"
+          aria-controls="photoGalleryBox"
+          aria-label="Buka file galeri fotografi"
+        >
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M14 8h24l12 12v36a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4Z" fill="var(--bg-elev)" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M38 8v12h12" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="18" y="29" width="28" height="19" rx="3" stroke="var(--text)" stroke-width="2.2"/>
+            <circle cx="26" cy="36" r="2.6" fill="var(--accent-2)"/>
+            <path d="M20 45l7.5-7.5 5.5 5 5.5-6.5L44 45" stroke="var(--text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="photo-gallery-box" id="photoGalleryBox" hidden>
+          <div class="photo-grid" id="photoGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience" aria-labelledby="experienceTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">// 05. Perjalanan</div>
+          <h2 id="experienceTitle" data-split>Pendidikan, Pengalaman &amp; Organisasi</h2>
+        </div>
+        <h3 class="sub-head">Pendidikan</h3>
+        <div class="timeline" id="educationTimeline"></div>
+        <h3 class="sub-head">Pengalaman &amp; Organisasi</h3>
+        <div class="timeline" id="experienceTimeline"></div>
+      </div>
+    </section>
+
+    <!-- Achievements & Certifications -->
+    <section id="achievements" aria-labelledby="achievementsTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">// 06. Pencapaian</div>
+          <h2 id="achievementsTitle" data-split>Prestasi &amp; Pelatihan</h2>
+        </div>
+        <div class="achv-grid" id="achievementsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">// 07. Koneksi</div>
+          <h2 id="contactTitle" data-split>Mari Berkolaborasi</h2>
+        </div>
+        <div class="contact-box" id="contactBox">
+          <div>
+            <h3>Tertarik berdiskusi soal proyek web, AI, atau keamanan sistem?</h3>
+            <p>Hubungi saya melalui kanal di samping, atau unduh CV untuk gambaran lengkap.</p>
+          </div>
+          <div class="contact-actions" id="contactActions"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <nav class="footer-links" id="footerLinks" aria-label="Tautan sosial"></nav>
+      <p>&copy; <span id="year"></span> Rafif Fadhil Mohammad Belle. Dibangun dengan HTML, CSS &amp; Vanilla JS.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Proyek -->
+  <dialog id="projectDialog" aria-labelledby="dialogTitle" data-lenis-prevent>
+    <div class="dialog-head">
+      <div>
+        <div class="project-meta" id="dialogCategory"></div>
+        <h3 id="dialogTitle"></h3>
+      </div>
+      <button class="btn-icon" id="closeDialogBtn" type="button" aria-label="Tutup detail proyek">✕</button>
+    </div>
+    <div class="dialog-body">
+      <p id="dialogDesc"></p>
+      <ul class="dialog-list" id="dialogHighlights"></ul>
+      <div class="tag-list" id="dialogTags" style="margin-bottom: 18px;"></div>
+      <div class="dialog-actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="dialogRepoLink" hidden>Lihat Repositori ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Lightbox galeri -->
+  <dialog id="lightbox" aria-label="Galeri foto" data-lenis-prevent>
+    <div class="lb-bar">
+      <span class="lb-count" id="lbCount"></span>
+      <button class="btn-icon" id="lbClose" type="button" aria-label="Tutup galeri">✕</button>
+    </div>
+    <figure class="lb-figure" id="lbFigure">
+      <img id="lbImg" alt="" decoding="async">
+      <figcaption class="lb-caption" id="lbCaption"></figcaption>
+    </figure>
+    <div class="lb-nav" id="lbNav">
+      <button class="btn" id="lbPrev" type="button" aria-label="Foto sebelumnya">← Sebelumnya</button>
+      <button class="btn" id="lbNext" type="button" aria-label="Foto berikutnya">Berikutnya →</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Kembali ke atas">↑</button>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==========================================================
+         DATA — edit konten di sini. Nilai kosong ("") disembunyikan.
+         ========================================================== */
+      const DATA = {
+        profile: {
+          name: "Rafif Fadhil Mohammad Belle",
+          email: "rafifadhil876@gmail.com",
+          github: "https://github.com/rafiffadhil876-ai",
+          linkedin: "",
+          instagram: "https://instagram.com/rafiffadhilmb",
+          photo: "img/fotoku.jpeg",
+          cvFile: "cv.pdf",
+          bio: "Mahasiswa S1 Sistem Informasi Telkom University asal Baubau, Sulawesi Tenggara, dengan minat pada teknologi informasi, khususnya keamanan siber. Berpengalaman memimpin dan mengoordinasikan kegiatan organisasi, serta aktif membangun aplikasi web, sistem pendukung keputusan, dan prototipe computer vision.",
+          about: [
+            "Saya menggabungkan analisis proses bisnis Sistem Informasi dengan rekayasa perangkat lunak praktis untuk membangun solusi digital yang cepat, aman, dan mudah digunakan. Ketertarikan terbesar saya ada di keamanan siber dan penerapan praktik keamanan pada aplikasi.",
+            "Sebelum kuliah, saya lulus dari SMAN 2 Baubau (jurusan IPA) dan aktif di MPK, OSIS, serta jurnalistik sekolah. Dari sana saya terbiasa bekerja dalam tim, mengurus administrasi, berbicara di depan umum, dan mendokumentasikan kegiatan lewat fotografi — kemampuan yang kini saya bawa ke proyek-proyek teknologi."
+          ]
+        },
+        stats: [
+          { value: null, label: "Proyek & Prototipe" },
+          { value: "Juara 3", label: "FLS3N Fotografi Kota Baubau 2025" },
+          { value: "S1 SI", label: "Telkom University" },
+          { value: "Security", label: "Fokus & Best Practices" }
+        ],
+        skills: [
+          {
+            category: "Web & Frontend",
+            items: ["HTML5 / CSS3", "JavaScript (ES6+)", "React", "Tailwind CSS", "Vite", "Leaflet Maps"]
+          },
+          {
+            category: "Backend, Data & AI",
+            items: ["Python", "OpenCV", "MediaPipe", "REST API", "Open-Meteo API", "Decision Support System"]
+          },
+          {
+            category: "Cybersecurity & Tools",
+            items: ["Web App Security", "OWASP Basics", "Git & GitHub", "Vercel", "VS Code", "Linux CLI"]
+          },
+          {
+            category: "Organisasi & Kreatif",
+            items: ["Fotografi & Dokumentasi", "Administrasi", "Koordinasi Tim", "Komunikasi", "Public Speaking"]
+          }
+        ],
+        photos: [
+          { src: "img/fls3n.jpg", title: "FLS3N", alt: "Seorang perempuan menenun kain bergaris hijau putih di depan rak dan tumpukan kardus", w: 1080, h: 892 },
+          { src: "img/keraton.jpg", title: "Keraton", alt: "Gerbang batu dengan menara kayu di atasnya, siluet seseorang berdiri di bukaan gerbang saat senja", w: 1080, h: 1355 },
+          { src: "img/keraton-2.jpg", title: "Keraton (Bagian 2)", alt: "Bangunan beratap tumpang dengan menara rangka besi dan langit biru di siang hari", w: 1080, h: 606 },
+          { src: "img/kotmar.jpg", title: "Kotmar", alt: "Matahari terbenam oranye di atas laut, dengan tepi jalan beton dan pepohonan di sisi kanan", w: 900, h: 1600 },
+          { src: "img/pemandangan-matahari.jpg", title: "Pemandangan Matahari", alt: "Matahari menembus awan di atas ladang hijau dengan laut di kejauhan", w: 910, h: 1598 },
+          { src: "img/bulan.jpg", title: "Bulan", alt: "Bulan sabit keemasan di langit hitam", w: 820, h: 1071 },
+          { src: "img/kembang-api.jpg", title: "Kembang Api", alt: "Kembang api merah meledak di langit malam", w: 899, h: 1599 },
+          { src: "img/cafe.jpg", title: "Cafe", alt: "Lampion merah menyala di bawah atap kafe pada malam hari", w: 900, h: 1600 },
+          { src: "img/jombang-malam.jpg", title: "Jombang Pas Malam", alt: "Taman malam hari dengan pepohonan, satu lampu menyala, dan lampu hias warna-warni di kejauhan", w: 1200, h: 1600 },
+          { src: "img/baypas-3.jpg", title: "Baypas (Bagian 3)", alt: "Jalan malam hari dengan marka putih dan pembatas hijau-putih, lampu jalan hijau di kejauhan", w: 852, h: 1121 },
+          { src: "img/malam-baypas.jpg", title: "Malam di Baypas", alt: "Jalan basah pada malam hari dengan lampu jalan oranye dan kios bercahaya biru di kejauhan", w: 847, h: 1130 },
+          { src: "img/malam-baypas-2.jpg", title: "Malam di Baypas (Bagian 2)", alt: "Halte kecil yang bercahaya terang di tengah gelapnya malam", w: 892, h: 599 },
+          { src: "img/kapal.jpg", title: "Kapal", alt: "Lorong panjang yang remang dengan deretan lampu neon di langit-langit", w: 1200, h: 1600 },
+          { src: "img/afgan.jpg", title: "Afgan", alt: "Siluet orang berransel berdiri di bawah atap gelap dengan lampu neon menyala", w: 845, h: 1115 },
+          { src: "img/lipo.jpg", title: "Lipo", alt: "Papan penunjuk toilet bercahaya biru di dinding gelap", w: 900, h: 1600 },
+          { src: "img/pernikahan-kk-rafif.jpg", title: "Pernikahan Kk Rafif", alt: "Rangkaian bunga putih krem di atas tiang di tengah gelapnya malam", w: 900, h: 1600 },
+          { src: "img/pernikahan-kk-rafiq.jpg", title: "Pernikahan Kk Rafiq", alt: "Rangkaian bunga keemasan dengan lampu gantung dan pelaminan yang bercahaya di bagian bawah", w: 865, h: 1149 }
+        ],
+        projects: [
+          {
+            id: "parkirku",
+            title: "ParkirKu",
+            category: "Aplikasi Console",
+            year: "2026",
+            summary: "Program console Python untuk mencatat kendaraan yang keluar dari parkiran Kampus Surabaya dan menghitung biayanya. Dibuat sebagai tugas individu mata kuliah Algoritma dan Pemrograman.",
+            highlights: [
+              "Menghitung biaya berdasarkan tarif motor dan mobil, dengan gratis 15 menit.",
+              "Diskon 20% untuk civitas dan denda untuk tiket hilang.",
+              "Rekap ringkasan transaksi dengan grafik batang berbasis teks."
+            ],
+            tags: ["Python 3.12", "Console App", "Algoritma & Pemrograman"],
+            repo: ""
+          },
+          {
+            id: "ecoscheed",
+            title: "EcoScheed — Solar Drying DSS",
+            category: "Web & DSS",
+            year: "2026",
+            summary: "Sistem pendukung keputusan berbasis web dengan antarmuka pixel-art dan integrasi Open-Meteo API untuk penjadwalan penjemuran tepung tapioka pada IKM.",
+            highlights: [
+              "Integrasi prakiraan cuaca real-time Open-Meteo API untuk analisis suhu, kelembapan, dan radiasi matahari.",
+              "Rekomendasi jadwal produksi otomatis guna meminimalkan risiko gagal kering.",
+              "Arsitektur single-file web yang ringan dan responsif."
+            ],
+            tags: ["HTML/CSS/JS", "Open-Meteo API", "Decision Support"],
+            repo: "https://github.com/rafiffadhil876-ai/ecoscheed___"
+          },
+          {
+            id: "sayurlaju",
+            title: "SayurLaju Prototype",
+            category: "Web & DSS",
+            year: "2026",
+            summary: "Aplikasi web mobile-first yang menghubungkan pedagang sayur keliling dengan pembeli lokal berbasis lokasi peta interaktif.",
+            highlights: [
+              "Pemetaan rute dan titik lokasi menggunakan Leaflet dan OpenStreetMap.",
+              "Status pedagang (GO / STAY / OFFLINE) dan katalog dagangan untuk memudahkan pembeli.",
+              "Antarmuka cepat yang dioptimalkan untuk perangkat seluler."
+            ],
+            tags: ["Python", "Leaflet", "OpenStreetMap", "Mobile-First"],
+            repo: "https://sayurlaju.netlify.app/"
+          },
+          {
+            id: "gurijo",
+            title: "Gurijo",
+            category: "website",
+            year: "2026",
+            summary: "Website GURIJO adalah landing page profil produk dan merek untuk taburan sayuran kering (GURIJO / Sayurin Sprinkle).",
+            highlights: [
+              "Animasi interaktif dan smooth scrolling menggunakan GSAP, ScrollTrigger, Motion, dan Lenis.",
+              "Section interaktif 'PRAKTIS' yang menampilkan tujuh keunggulan produk, rincian komposisi, dan informasi nilai gizi.",
+              "Desain visual modern minimalis dengan perpaduan warna identitas merek (#244B2A dan #F28C28) serta perbandingan kompetitor."
+            ],
+            tags: ["GSAP", "ScrollTrigger", "Motion", "Lenis", "Landing Page"],
+            repo: "https://github.com/rafiffadhil876-ai/gurijo"
+          },
+          {
+            id: "efflu-sense",
+            title: "Efflu-Sense AI Guard",
+            category: "System & Security",
+            year: "2026",
+            summary: "Proyek pemantauan kualitas air drainase berbasis IoT dan AI untuk saluran drainase food court kampus.",
+            highlights: [
+              "Rancangan sistem pemantauan kualitas limbah cair pada drainase secara berkelanjutan.",
+              "Memadukan sensor IoT dengan analisis berbasis AI untuk mendeteksi kondisi yang tidak normal."
+            ],
+            tags: ["IoT", "AI", "Environmental Monitoring"],
+            repo: ""
+          },
+          {
+            id: "cv-gesture",
+            title: "Real-Time Hand Tracking & CV Suite",
+            category: "AI & Vision",
+            year: "2026",
+            summary: "Kumpulan prototipe computer vision interaktif berbasis webcam untuk kontrol gestur tangan secara real-time.",
+            highlights: [
+              "Deteksi landmark tangan presisi tinggi menggunakan OpenCV dan MediaPipe.",
+              "Implementasi pada mini-game kontrol gestur, puzzle matematika interaktif, dan filter kamera.",
+              "Optimasi latensi rendah untuk berjalan lancar di perangkat standar."
+            ],
+            tags: ["Python", "OpenCV", "MediaPipe", "JavaScript"],
+            repo: "tidak di sediakan untuk umum"
+          },
+          {
+            id: "kiki-assistant",
+            title: "Kiki Voice Assistant",
+            category: "AI & Vision",
+            year: "2026",
+            summary: "Asisten suara kustom berbasis Python yang dirancang untuk otomatisasi perintah cepat di perangkat seluler.",
+            highlights: [
+              "Pengenalan kata pemicu (wake-word) dan respons suara yang dipersonalisasi.",
+              "Eksekusi tugas harian dan pencarian informasi secara hands-free."
+            ],
+            tags: ["Python", "Speech Recognition", "Automation"],
+            repo: "tidak di sediakan untuk umum"
+          },
+          {
+            id: "waste-sorter",
+            title: "Plastic-to-Energy Smart Waste Sorter",
+            category: "System & Security",
+            year: "2026",
+            summary: "Rancangan arsitektur sistem pemilah sampah plastik cerdas berdasarkan klasifikasi polimer untuk konversi energi.",
+            highlights: [
+              "Klasifikasi jenis plastik (PET, HDPE, PP, dll.) untuk efisiensi pengolahan termal.",
+              "Perancangan alur data sensor dan validasi integritas input sistem."
+            ],
+            tags: ["System Architecture", "IoT Concept", "Sustainability"],
+            repo: ""
+          }
+        ],
+        education: [
+          {
+            role: "S1 Sistem Informasi",
+            org: "Telkom University — Kampus Surabaya",
+            period: "2026 — Sekarang",
+            desc: "Mempelajari rekayasa sistem informasi, analisis proses bisnis, pengembangan perangkat lunak, serta keamanan sistem."
+          },
+          {
+            role: "SMA — Jurusan IPA",
+            org: "SMAN 2 Baubau, Sulawesi Tenggara",
+            period: "Lulus",
+            desc: "Menempuh pendidikan menengah atas jurusan IPA sambil aktif di organisasi dan jurnalistik sekolah."
+          }
+        ],
+        experience: [
+          {
+            role: "Kandidat Google Student Ambassador",
+            org: "Google Student Program",
+            period: "Agu 2026 — Sep 2026",
+            desc: "Mengembangkan konsep aplikasi produktivitas mahasiswa berbasis AI dan berkolaborasi dalam komunitas teknologi kampus."
+          },
+          {
+            role: "Koordinator Jurnalistik",
+            org: "SMAN 2 Baubau",
+            period: "2025",
+            desc: "Mengoordinasikan kegiatan jurnalistik sekolah, termasuk tim peliputan dan dokumentasi kegiatan."
+          },
+          {
+            role: "Peserta Program AI & Data Engineering",
+            org: "elevAIte with Dicoding",
+            period: "2025",
+            desc: "Menyelesaikan pelatihan terstruktur mengenai fondasi kecerdasan buatan, pemrosesan data, dan implementasi model."
+          },
+          {
+            role: "Sekretaris MPK",
+            org: "SMAN 2 Baubau",
+            period: "2024 — 2025",
+            desc: "Menangani administrasi dan pencatatan organisasi serta mendukung koordinasi antaranggota MPK."
+          },
+          {
+            role: "Seksi Acara OSIS",
+            org: "SMAN 2 Baubau",
+            period: "2023",
+            desc: "Terlibat dalam perencanaan dan pelaksanaan kegiatan sekolah sebagai bagian dari seksi acara."
+          }
+        ],
+        achievements: [
+          {
+            type: "Prestasi",
+            title: "Juara 3 FLS3N Cabang Fotografi",
+            org: "Tingkat Kota Baubau",
+            year: "2025",
+            desc: "Meraih peringkat ketiga pada Festival dan Lomba Seni Siswa Nasional (FLS3N) cabang Fotografi tingkat Kota Baubau."
+          },
+          {
+            type: "Pelatihan",
+            title: "Pelatihan Bela Negara",
+            org: "DISPORA Kota Baubau",
+            year: "2024",
+            desc: "Mengikuti pelatihan Bela Negara yang diselenggarakan oleh Dinas Pemuda dan Olahraga (DISPORA) Kota Baubau."
+          }
+        ]
+      };
+
+      DATA.stats.forEach(function (s) {
+        if (s.value === null) s.value = String(DATA.projects.length);
+      });
+
+      /* ==========================================================
+         Util
+         ========================================================== */
+      const $ = function (sel, root) { return (root || document).querySelector(sel); };
+      const esc = function (s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      };
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const cleanups = [];
+      function on(target, type, fn, opts) {
+        target.addEventListener(type, fn, opts);
+        cleanups.push(function () { target.removeEventListener(type, fn, opts); });
+      }
+
+      const header = $("#siteHeader");
+      const toast = $("#toast");
+      const dialog = $("#projectDialog");
+      let lenis = null;
+
+      /* ==========================================================
+         Render konten
+         ========================================================== */
+      $("#year").textContent = new Date().getFullYear();
+      $("#heroName").textContent = DATA.profile.name;
+      $("#heroBio").textContent = DATA.profile.bio;
+      $("#cvBtn").setAttribute("href", DATA.profile.cvFile);
+
+      if (DATA.profile.photo) {
+        const fig = $("#heroPhoto");
+        fig.innerHTML =
+          '<div class="photo-frame"><img src="' + esc(DATA.profile.photo) + '" alt="Foto ' + esc(DATA.profile.name) +
+          '" width="520" height="650" decoding="async" fetchpriority="high"></div>';
+        fig.hidden = false;
+        $("#heroGrid").classList.add("has-photo");
+        const frame = $(".photo-frame", fig);
+        const img = $("img", fig);
+        const markLoaded = function () { frame.classList.add("is-loaded"); };
+        img.addEventListener("load", markLoaded);
+        img.addEventListener("error", function () {
+          fig.hidden = true;
+          $("#heroGrid").classList.remove("has-photo");
+        });
+        if (img.complete && img.naturalWidth > 0) markLoaded();
+      }
+
+      $("#aboutContent").innerHTML = DATA.profile.about.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+
+      $("#statsGrid").innerHTML = DATA.stats.map(function (s) {
+        return '<div class="stat-card"><strong>' + esc(s.value) + "</strong><span>" + esc(s.label) + "</span></div>";
+      }).join("");
+
+      $("#skillsGrid").innerHTML = DATA.skills.map(function (g) {
+        return '<div class="skill-group"><h3>' + esc(g.category) + '</h3><div class="tag-list">' +
+          g.items.map(function (i) { return '<span class="tag">' + esc(i) + "</span>"; }).join("") +
+          "</div></div>";
+      }).join("");
+
+      function renderTimeline(targetId, items) {
+        $("#" + targetId).innerHTML = items.map(function (it) {
+          return '<div class="timeline-item"><div class="timeline-head"><h3>' + esc(it.role) +
+            '</h3><span class="timeline-period">' + esc(it.period) + '</span></div><div class="timeline-org">' +
+            esc(it.org) + "</div><p>" + esc(it.desc) + "</p></div>";
+        }).join("");
+      }
+      renderTimeline("educationTimeline", DATA.education);
+      renderTimeline("experienceTimeline", DATA.experience);
+
+      $("#achievementsGrid").innerHTML = DATA.achievements.map(function (a) {
+        return '<article class="achv-card"><div class="project-meta"><span>' + esc(a.type) + "</span><span>" +
+          esc(a.year) + "</span></div><h3>" + esc(a.title) + '</h3><div class="achv-org">' + esc(a.org) +
+          "</div><p>" + esc(a.desc) + "</p></article>";
+      }).join("");
+
+      const socials = [
+        { label: "GitHub", url: DATA.profile.github },
+        { label: "LinkedIn", url: DATA.profile.linkedin },
+        { label: "Instagram", url: DATA.profile.instagram }
+      ].filter(function (s) { return s.url; });
+
+      $("#contactActions").innerHTML =
+        (DATA.profile.email ? '<button class="btn btn-primary" id="copyEmailBtn" type="button">Salin Email</button>' : "") +
+        socials.map(function (s) {
+          return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" class="btn">' + esc(s.label) + " ↗</a>";
+        }).join("") +
+        '<a href="' + esc(DATA.profile.cvFile) + '" download class="btn">Unduh CV</a>';
+
+      $("#footerLinks").innerHTML = (DATA.profile.email ? '<a href="mailto:' + esc(DATA.profile.email) + '">Email</a>' : "") +
+        socials.map(function (s) {
+          return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + "</a>";
+        }).join("");
+
+      /* ---------- Proyek: filter + kartu + modal ---------- */
+      const categories = ["Semua"].concat(Array.from(new Set(DATA.projects.map(function (p) { return p.category; }))));
+      let activeCategory = "Semua";
+      const filterBar = $("#filterBar");
+      const projectsGrid = $("#projectsGrid");
+
+      filterBar.innerHTML = categories.map(function (cat) {
+        return '<button type="button" class="filter-btn" data-cat="' + esc(cat) + '" aria-pressed="' +
+          (cat === activeCategory) + '">' + esc(cat) + "</button>";
+      }).join("");
+
+      function renderProjects() {
+        const list = activeCategory === "Semua"
+          ? DATA.projects
+          : DATA.projects.filter(function (p) { return p.category === activeCategory; });
+
+        projectsGrid.innerHTML = list.map(function (p) {
+          const badge = p.placeholder ? "Detail menyusul" : p.year;
+          return '<article class="project-card' + (p.placeholder ? " is-placeholder" : "") + '">' +
+            "<div>" +
+              '<div class="project-meta"><span>' + esc(p.category) + "</span><span>" + esc(badge) + "</span></div>" +
+              "<h3>" + esc(p.title) + "</h3>" +
+              "<p>" + esc(p.summary) + "</p>" +
+            "</div>" +
+            "<div>" +
+              (p.tags.length ? '<div class="tag-list">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" : "") +
+              '<div class="project-footer">' +
+                '<button class="btn" type="button" data-open="' + esc(p.id) + '" aria-label="Detail proyek ' + esc(p.title) + '">Detail Proyek</button>' +
+                (p.repo ? '<a class="link-quiet" href="' + esc(p.repo) + '" target="_blank" rel="noopener noreferrer" aria-label="Kode sumber ' + esc(p.title) + '">Kode ↗</a>' : "") +
+              "</div>" +
+            "</div>" +
+          "</article>";
+        }).join("");
+
+        $("#projectCount").textContent = "Menampilkan " + list.length + " proyek" +
+          (activeCategory === "Semua" ? "." : " kategori " + activeCategory + ".");
+
+        return Array.from(projectsGrid.querySelectorAll(".project-card"));
+      }
+
+      on(filterBar, "click", function (e) {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn || btn.dataset.cat === activeCategory) return;
+        activeCategory = btn.dataset.cat;
+        filterBar.querySelectorAll(".filter-btn").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.cat === activeCategory));
+        });
+        const cards = renderProjects();
+        enhanceCards(cards, { fresh: true });
+      });
+
+      on(projectsGrid, "click", function (e) {
+        const btn = e.target.closest("[data-open]");
+        if (btn) openProjectModal(btn.dataset.open);
+      });
+
+      function openProjectModal(id) {
+        const p = DATA.projects.find(function (item) { return item.id === id; });
+        if (!p) return;
+        $("#dialogCategory").textContent = p.year ? p.category + " • " + p.year : p.category;
+        $("#dialogTitle").textContent = p.title;
+        $("#dialogDesc").textContent = p.summary;
+        const hl = $("#dialogHighlights");
+        hl.innerHTML = p.highlights.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("");
+        hl.hidden = p.highlights.length === 0;
+        const tg = $("#dialogTags");
+        tg.innerHTML = p.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
+        tg.hidden = p.tags.length === 0;
+        const repo = $("#dialogRepoLink");
+        if (p.repo) { repo.href = p.repo; repo.hidden = false; } else { repo.hidden = true; }
+        dialog.showModal();
+        document.documentElement.classList.add("modal-open");
+        if (lenis) lenis.stop();
+      }
+
+      function onDialogClosed() {
+        document.documentElement.classList.remove("modal-open");
+        if (lenis) lenis.start();
+      }
+
+      on($("#closeDialogBtn"), "click", function () { dialog.close(); });
+      on(dialog, "close", onDialogClosed);
+      on(dialog, "click", function (e) {
+        const r = dialog.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) dialog.close();
+      });
+
+      renderProjects();
+
+      /* ==========================================================
+         Tema
+         ========================================================== */
+      const themeToggle = $("#themeToggle");
+      function paintThemeButton() {
+        const dark = document.documentElement.getAttribute("data-theme") === "dark";
+        themeToggle.textContent = dark ? "☀️" : "🌙";
+        themeToggle.setAttribute("aria-label", dark ? "Ganti ke tema terang" : "Ganti ke tema gelap");
+      }
+      paintThemeButton();
+      on(themeToggle, "click", function () {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        paintThemeButton();
+      });
+
+      /* ==========================================================
+         Menu mobile
+         ========================================================== */
+      const menuToggle = $("#menuToggle");
+      const navLinks = $("#navLinks");
+
+      function setMenu(open) {
+        navLinks.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+        menuToggle.textContent = open ? "✕" : "☰";
+      }
+      on(menuToggle, "click", function () { setMenu(!navLinks.classList.contains("open")); });
+      on(document, "keydown", function (e) {
+        if (e.key === "Escape" && navLinks.classList.contains("open")) {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+      on(document, "click", function (e) {
+        if (navLinks.classList.contains("open") && !header.contains(e.target)) setMenu(false);
+      });
+      const desktopMq = window.matchMedia("(min-width: 921px)");
+      on(desktopMq, "change", function (e) { if (e.matches) setMenu(false); });
+
+      /* ==========================================================
+         Galeri fotografi (gambar file saja -> klik kebuka semua) + lightbox
+         ========================================================== */
+      const photoItems = (DATA.photos || []).filter(function (p) { return p && p.src; });
+      const photoGrid = $("#photoGrid");
+      const photoFileBtn = $("#photoFileBtn");
+      const photoGalleryBox = $("#photoGalleryBox");
+
+      if (!photoItems.length) {
+        $("#photography").remove();
+        const navItem = navLinks.querySelector('a[href="#photography"]');
+        if (navItem) navItem.parentElement.remove();
+      } else {
+        photoGrid.innerHTML = photoItems.map(function (p, i) {
+          const label = p.title || p.alt || ("Foto " + (i + 1));
+          const ratio = (p.w && p.h) ? p.w + " / " + p.h : "4 / 3";
+          return '<button type="button" class="photo-item" style="aspect-ratio:' + ratio + '" data-index="' + i + '" aria-label="Perbesar foto: ' + esc(label) + '">' +
+            '<img src="' + esc(p.src) + '" alt="' + esc(p.alt || p.title || "") + '" loading="lazy" decoding="async">' +
+            (p.title ? '<span class="photo-cap">' + esc(p.title) + "</span>" : "") +
+            "</button>";
+        }).join("");
+
+        photoGrid.querySelectorAll(".photo-item").forEach(function (btn) {
+          const img = btn.querySelector("img");
+          const done = function () { btn.classList.add("is-loaded"); };
+          img.addEventListener("load", done);
+          img.addEventListener("error", function () { btn.remove(); });
+          if (img.complete && img.naturalWidth > 0) done();
+        });
+
+        function toggleGallery(forceState) {
+          if (!photoFileBtn || !photoGalleryBox) return;
+          const nextOpen = typeof forceState === "boolean"
+            ? forceState
+            : photoFileBtn.getAttribute("aria-expanded") !== "true";
+          photoFileBtn.setAttribute("aria-expanded", String(nextOpen));
+          photoGalleryBox.hidden = !nextOpen;
+          if (nextOpen && triggersReady && window.ScrollTrigger) {
+            requestAnimationFrame(function () { ScrollTrigger.refresh(); });
+          }
+        }
+
+        if (photoFileBtn) {
+          on(photoFileBtn, "click", function () {
+            toggleGallery();
+          });
+        }
+
+        const lb = $("#lightbox");
+        const lbImg = $("#lbImg");
+        let lbIndex = 0;
+
+        function showPhoto(i) {
+          lbIndex = (i + photoItems.length) % photoItems.length;
+          const p = photoItems[lbIndex];
+          lbImg.src = p.src;
+          lbImg.alt = p.alt || p.title || "";
+          $("#lbCaption").innerHTML = (p.title ? "<strong>" + esc(p.title) + "</strong>" : "") +
+            (p.caption ? "<span>" + esc(p.caption) + "</span>" : "");
+          $("#lbCount").textContent = (lbIndex + 1) + " / " + photoItems.length;
+        }
+
+        $("#lbNav").hidden = photoItems.length < 2;
+
+        on(photoGrid, "click", function (e) {
+          const btn = e.target.closest(".photo-item");
+          if (!btn) return;
+          showPhoto(Number(btn.dataset.index));
+          lb.showModal();
+          document.documentElement.classList.add("modal-open");
+          if (lenis) lenis.stop();
+        });
+
+        on($("#lbPrev"), "click", function () { showPhoto(lbIndex - 1); });
+        on($("#lbNext"), "click", function () { showPhoto(lbIndex + 1); });
+        on($("#lbClose"), "click", function () { lb.close(); });
+        on(lb, "close", onDialogClosed);
+        on(lb, "keydown", function (e) {
+          if (e.key === "ArrowLeft") showPhoto(lbIndex - 1);
+          if (e.key === "ArrowRight") showPhoto(lbIndex + 1);
+        });
+        on(lb, "click", function (e) {
+          const r = lb.getBoundingClientRect();
+          const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+          if (!inside) lb.close();
+        });
+
+        let swipeX = null;
+        const fig = $("#lbFigure");
+        on(fig, "pointerdown", function (e) { if (e.pointerType === "touch") swipeX = e.clientX; });
+        on(fig, "pointerup", function (e) {
+          if (swipeX === null) return;
+          const dx = e.clientX - swipeX;
+          swipeX = null;
+          if (Math.abs(dx) > 50) showPhoto(lbIndex + (dx < 0 ? 1 : -1));
+        });
+        on(fig, "pointercancel", function () { swipeX = null; });
+      }
+
+      /* ==========================================================
+         Navigasi anchor + section aktif
+         ========================================================== */
+      function goTo(hash) {
+        const isTop = hash === "#top";
+        const target = isTop ? null : document.getElementById(hash.slice(1));
+        if (!isTop && !target) return false;
+        const offset = -(header.offsetHeight + 8);
+        if (lenis) {
+          if (isTop) lenis.scrollTo(0); else lenis.scrollTo(target, { offset: offset });
+        } else if (isTop) {
+          window.scrollTo({ top: 0 });
+        } else {
+          target.scrollIntoView();
+        }
+        if (target) {
+          target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+        }
+        try { history.replaceState(null, "", isTop ? location.pathname + location.search : hash); } catch (e) {}
+        return true;
+      }
+
+      on(document, "click", function (e) {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a || a.getAttribute("href") === "#") return;
+        if (lenis) {
+          if (goTo(a.getAttribute("href"))) e.preventDefault();
+        }
+        setMenu(false);
+      });
+
+      const spyTargets = ["hero", "about", "skills", "projects", "photography", "experience", "achievements", "contact"]
+        .map(function (id) { return document.getElementById(id); }).filter(Boolean);
+      const navAnchors = Array.from(navLinks.querySelectorAll("a"));
+      const spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          navAnchors.forEach(function (a) {
+            const active = a.getAttribute("href") === "#" + entry.target.id;
+            a.classList.toggle("active", active);
+            if (active) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+          });
+        });
+      }, { rootMargin: "-40% 0px -55% 0px" });
+      spyTargets.forEach(function (el) { spy.observe(el); });
+      cleanups.push(function () { spy.disconnect(); });
+
+      /* ==========================================================
+         Salin email + toast
+         ========================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
+      }
+      const copyEmailBtn = $("#copyEmailBtn");
+      if (copyEmailBtn) {
+        on(copyEmailBtn, "click", async function () {
+          try {
+            await navigator.clipboard.writeText(DATA.profile.email);
+            showToast("Email disalin: " + DATA.profile.email);
+          } catch (err) {
+            showToast("Email: " + DATA.profile.email);
+          }
+        });
+      }
+
+      /* ==========================================================
+         Progress scroll + tombol kembali ke atas
+         ========================================================== */
+      const progressBar = $("#progressBar");
+      const backToTop = $("#backToTop");
+      let ticking = false;
+      function updateScrollUI() {
+        const st = window.scrollY;
+        const dh = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.transform = "scaleX(" + (dh > 0 ? Math.min(1, st / dh) : 0) + ")";
+        backToTop.classList.toggle("visible", st > 400);
+        ticking = false;
+      }
+      on(window, "scroll", function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateScrollUI); }
+      }, { passive: true });
+      updateScrollUI();
+
+      on(backToTop, "click", function () {
+        if (lenis) lenis.scrollTo(0); else window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+
+      /* ==========================================================
+         Animasi: Lenis, GSAP + ScrollTrigger, Motion
+         ========================================================== */
+      function motionReady() {
+        return !reduceMotion && window.Motion && typeof Motion.animate === "function" && typeof Motion.inView === "function";
+      }
+
+      function revealOnScroll(els, opts) {
+        if (!motionReady()) return;
+        const skipVisible = !!(opts && opts.skipVisible);
+        els.forEach(function (el, i) {
+          if (skipVisible && el.getBoundingClientRect().top < window.innerHeight * 0.95) return;
+          el.style.opacity = "0";
+          const delay = (i % 3) * 0.07;
+          Motion.inView(el, function () {
+            Motion.animate(el, { opacity: [0, 1], y: [20, 0] }, { duration: 0.5, delay: delay, ease: "easeOut" });
+          }, { margin: "0px 0px -8% 0px" });
+        });
+      }
+
+      function bindCardInteractions(cards) {
+        if (!motionReady() || typeof Motion.hover !== "function" || typeof Motion.press !== "function") return;
+        cards.forEach(function (card) {
+          card.setAttribute("tabindex", "-1");
+          Motion.hover(card, function () {
+            Motion.animate(card, { y: -4 }, { duration: 0.2 });
+            return function () { Motion.animate(card, { y: 0 }, { duration: 0.2 }); };
+          });
+          Motion.press(card, function () {
+            Motion.animate(card, { scale: 0.985 }, { duration: 0.12 });
+            return function () { Motion.animate(card, { scale: 1 }, { duration: 0.18 }); };
+          });
+          card.setAttribute("tabindex", "-1");
+        });
+      }
+
+      function enhanceCards(cards, opts) {
+        const fresh = !!(opts && opts.fresh);
+        revealOnScroll(cards, { skipVisible: !fresh });
+        bindCardInteractions(cards);
+      }
+
+      function splitWords(el) {
+        const text = el.textContent.trim();
+        el.setAttribute("aria-label", text);
+        el.innerHTML = text.split(/\s+/).map(function (w) {
+          return '<span class="word" aria-hidden="true"><span class="word-inner">' + esc(w) + "</span></span>";
+        }).join(" ");
+      }
+
+      let tickerFn = null;
+      let rafId = 0;
+      let triggersReady = false;
+
+      function initLenis() {
+        if (reduceMotion || typeof window.Lenis !== "function") return;
+        lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+        if (window.gsap && window.ScrollTrigger) {
+          lenis.on("scroll", ScrollTrigger.update);
+          tickerFn = function (time) { lenis.raf(time * 1000); };
+          gsap.ticker.add(tickerFn);
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          const loop = function (t) { lenis.raf(t); rafId = requestAnimationFrame(loop); };
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      function initWordReveal() {
+        if (reduceMotion || !window.gsap || !window.ScrollTrigger) return;
+        gsap.registerPlugin(ScrollTrigger);
+        document.querySelectorAll("[data-split]").forEach(function (h) {
+          splitWords(h);
+          gsap.from(h.querySelectorAll(".word-inner"), {
+            yPercent: 110,
+            duration: 0.7,
+            ease: "power3.out",
+            stagger: 0.06,
+            scrollTrigger: { trigger: h, start: "top 88%", once: true }
+          });
+        });
+        triggersReady = true;
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+        }
+      }
+
+      function init() {
+        if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+        initLenis();
+        initWordReveal();
+
+        const cards = Array.from(projectsGrid.querySelectorAll(".project-card"));
+        enhanceCards(cards, { fresh: false });
+        revealOnScroll(Array.from(document.querySelectorAll(".skill-group, .timeline-item, .achv-card, .contact-box, .photo-item")), { skipVisible: true });
+
+        if (location.hash && lenis) {
+          setTimeout(function () { goTo(location.hash); }, 50);
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init, { once: true });
+      } else {
+        init();
+      }
+
+      window.addEventListener("pagehide", function (e) {
+        if (e.persisted) return;
+        cleanups.forEach(function (fn) { fn(); });
+        if (triggersReady && window.ScrollTrigger) {
+          ScrollTrigger.getAll().forEach(function (t) { t.kill(); });
+        }
+        if (tickerFn && window.gsap) gsap.ticker.remove(tickerFn);
+        if (rafId) cancelAnimationFrame(rafId);
+        if (lenis) { lenis.destroy(); lenis = null; }
+      });
+    })();
+  </script>
+</body>
+</html>
